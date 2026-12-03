@@ -1,7 +1,6 @@
 package com.ua.gadgetshop.repository;
 
 import com.ua.gadgetshop.domain.Gadget;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -18,9 +17,12 @@ public class InMemoryGadgetRepository implements GadgetRepository {
 
     @Override
     public List<Gadget> findAll() {
-        List<Gadget> all = new ArrayList<>(storage.values());
-        all.sort(Comparator.comparing(Gadget::getId));
-        return all;
+        return storage.values().stream().sorted(Comparator.comparing(Gadget::getId)).toList();
+    }
+
+    @Override
+    public List<Gadget> findByCategory(String category) {
+        return findAll().stream().filter(g -> g.getCategory().equalsIgnoreCase(category)).toList();
     }
 
     @Override
@@ -35,5 +37,10 @@ public class InMemoryGadgetRepository implements GadgetRepository {
         }
         storage.put(gadget.getId(), gadget);
         return gadget;
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return storage.remove(id) != null;
     }
 }
