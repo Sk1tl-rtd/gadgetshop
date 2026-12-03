@@ -2,6 +2,8 @@ package com.ua.gadgetshop.repository;
 
 import com.ua.gadgetshop.domain.DiscountedGadget;
 import com.ua.gadgetshop.domain.Gadget;
+import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
@@ -18,6 +20,15 @@ public interface GadgetRepository {
 
     /** Сторінка гаджетів; category == null — без фільтра. */
     Page<Gadget> findPage(String category, Pageable pageable);
+
+    /** Повнотекстовий пошук (tsvector @@ tsquery), найрелевантніші спершу. */
+    List<Gadget> search(String query);
+
+    /** Фільтр з опційними параметрами (null — умова не застосовується). */
+    Page<Gadget> filter(String brandPart, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable);
+
+    /** Кілька гаджетів разом із характеристиками — одним запитом (без N+1). */
+    List<Gadget> findAllWithSpecs(Collection<Long> ids);
 
     /** Читання SQL-view gadgets_discounted. */
     List<DiscountedGadget> findDiscounted();

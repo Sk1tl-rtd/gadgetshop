@@ -8,6 +8,10 @@ import com.ua.gadgetshop.web.dto.GadgetDetailDto;
 import com.ua.gadgetshop.web.dto.GadgetRequest;
 import com.ua.gadgetshop.web.dto.PageDto;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -45,6 +49,28 @@ public class GadgetController {
                                        @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC)
                                        Pageable pageable) {
         return gadgetService.findPage(category, pageable);
+    }
+
+    /** Повнотекстовий пошук: /search?q=galaxy buds — за словами, найрелевантніші спершу. */
+    @GetMapping("/search")
+    public List<GadgetCardDto> search(@RequestParam @NotBlank @Size(max = 200) String q) {
+        return gadgetService.search(q);
+    }
+
+    /** Фільтр (@Query з опційними параметрами) + пагінація: /filter?brand=app&minPrice=10000&maxPrice=40000 */
+    @GetMapping("/filter")
+    public PageDto<GadgetCardDto> filter(@RequestParam(required = false) String brand,
+                                         @RequestParam(required = false) @PositiveOrZero BigDecimal minPrice,
+                                         @RequestParam(required = false) @PositiveOrZero BigDecimal maxPrice,
+                                         @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC)
+                                         Pageable pageable) {
+        return gadgetService.filter(brand, minPrice, maxPrice, pageable);
+    }
+
+    /** Порівняння гаджетів з характеристиками: /compare?ids=1,4,17 (specs — одним запитом через @EntityGraph). */
+    @GetMapping("/compare")
+    public List<GadgetDetailDto> compare(@RequestParam @Size(min = 1, max = 10) List<Long> ids) {
+        return gadgetService.compare(ids);
     }
 
     /** Читання SQL-view gadgets_discounted. */

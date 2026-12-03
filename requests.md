@@ -69,6 +69,47 @@ curl -i "http://localhost:8080/api/gadgets/page?sort=nope,asc"
 
 Відповідь: `{"content":[...],"page":1,"size":5,"totalElements":25,"totalPages":5}`.
 
+## Повнотекстовий пошук (2.5)
+
+```bash
+# за одним словом
+curl "http://localhost:8080/api/gadgets/search?q=galaxy"
+# ["Galaxy S24","Galaxy A54","Galaxy Buds2 Pro","Galaxy Tab S9"]
+
+# кілька слів звужують результат (між словами — «І»)
+curl -G "http://localhost:8080/api/gadgets/search" --data-urlencode "q=apple laptop"
+# ["MacBook Air M2","MacBook Pro 14 M3"]
+
+# пошук за словом, а не підрядком: «phone» не знаходить «Smartphone»
+curl "http://localhost:8080/api/gadgets/search?q=phone"
+# []
+
+# українською (шукає і в описі)
+curl -G "http://localhost:8080/api/gadgets/search" --data-urlencode "q=смартфон"
+
+# порожній запит → 400
+curl -i "http://localhost:8080/api/gadgets/search?q=%20"
+```
+
+## Фільтр через @Query з опційними параметрами (2.5)
+
+```bash
+# бренд містить «sam» і ціна до 20000, дешевші спершу
+curl "http://localhost:8080/api/gadgets/filter?brand=sam&maxPrice=20000&sort=price,asc"
+# totalElements=2: Galaxy Buds2 Pro (7999), Galaxy A54 (14999)
+
+# лише діапазон ціни, друга сторінка по 5
+curl "http://localhost:8080/api/gadgets/filter?minPrice=10000&maxPrice=40000&page=1&size=5"
+```
+
+## Порівняння з характеристиками — @EntityGraph (2.5)
+
+```bash
+curl "http://localhost:8080/api/gadgets/compare?ids=1,4,17"
+```
+
+Лог SQL (`-Dspring-boot.run.profiles=sqllog`) покаже один `select ... left join gadget_specs`.
+
 ## VIEW і збережена функція (2.3)
 
 ```bash

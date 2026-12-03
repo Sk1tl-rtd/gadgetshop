@@ -11,6 +11,8 @@ import com.ua.gadgetshop.web.dto.GadgetCardDto;
 import com.ua.gadgetshop.web.dto.GadgetDetailDto;
 import com.ua.gadgetshop.web.dto.GadgetRequest;
 import com.ua.gadgetshop.web.dto.PageDto;
+import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -66,9 +68,27 @@ public class GadgetServiceImpl implements GadgetService {
     @Override
     public PageDto<GadgetCardDto> findPage(String category, Pageable pageable) {
         String filter = (category == null || category.isBlank()) ? null : category;
-        Page<Gadget> page = repository.findPage(filter, pageable);
+        return toPageDto(repository.findPage(filter, pageable));
+    }
+
+    private PageDto<GadgetCardDto> toPageDto(Page<Gadget> page) {
         return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
                 page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
+    }
+
+    @Override
+    public List<GadgetCardDto> search(String query) {
+        return repository.search(query.trim()).stream().map(mapper::toCard).toList();
+    }
+
+    @Override
+    public PageDto<GadgetCardDto> filter(String brand, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
+        return toPageDto(repository.filter(brand, minPrice, maxPrice, pageable));
+    }
+
+    @Override
+    public List<GadgetDetailDto> compare(Collection<Long> ids) {
+        return repository.findAllWithSpecs(ids).stream().map(mapper::toDetail).toList();
     }
 
     @Override

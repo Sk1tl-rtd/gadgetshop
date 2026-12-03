@@ -1,0 +1,4 @@
+# Профіль для демонстрації SQL у логах (N+1): ./mvnw spring-boot:run -Dspring-boot.run.profiles=sqllog
+spring:
+  jpa:
+    show-sql: true

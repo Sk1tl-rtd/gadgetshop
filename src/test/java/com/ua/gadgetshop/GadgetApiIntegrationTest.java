@@ -127,6 +127,52 @@ class GadgetApiIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void search_endpoint_byWords_rankedByRelevance() throws Exception {
+        saved("Galaxy Buds2 Pro", "Samsung", "audio", "7999.00", 2022);
+        saved("Galaxy Tab S9", "Samsung", "tablet", "36999.00", 2023);
+        saved("Smartphone holder", "Ugreen", "accessory", "499.00", 2023);
+
+        mvc.perform(get("/api/gadgets/search").param("q", "galaxy"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
+        mvc.perform(get("/api/gadgets/search").param("q", "Galaxy Tab"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("Galaxy Tab S9"));
+        mvc.perform(get("/api/gadgets/search").param("q", "phone"))
+                .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void filter_endpoint_optionalParams_paged() throws Exception {
+        saved("iPhone", "Apple", "smartphone", "40000.00", 2023);
+        saved("iPad", "Apple", "tablet", "30000.00", 2023);
+        saved("Galaxy", "Samsung", "smartphone", "35000.00", 2023);
+
+        mvc.perform(get("/api/gadgets/filter").param("brand", "APP").param("sort", "price,desc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[0].name").value("iPhone"));
+        mvc.perform(get("/api/gadgets/filter").param("minPrice", "31000").param("maxPrice", "39000"))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].name").value("Galaxy"));
+        mvc.perform(get("/api/gadgets/filter").param("size", "2"))
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.totalPages").value(2));
+    }
+
+    @Test
+    void compare_returnsDetailsWithSpecs() throws Exception {
+        Long a = saved("A", "X", "audio", "100.00", 2023).getId();
+        Long b = saved("B", "Y", "audio", "200.00", 2023).getId();
+
+        mvc.perform(get("/api/gadgets/compare").param("ids", a + "," + b))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].specs.length()").value(2))
+                .andExpect(jsonPath("$[1].name").value("B"));
+    }
+
+    @Test
     void view_returnsOnlyOldModelsWithDiscount() throws Exception {
         int oldYear = Year.now().getValue() - 3;
         saved("Old phone", "A", "smartphone", "1000.00", oldYear);

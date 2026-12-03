@@ -1,0 +1,55 @@
+# Повнотекстовий пошук (заняття 2.5). Новий changeSet — уже застосовані 001–003 не змінюються.
+# Конфігурація 'simple': розбиття на слова без стемінгу (для української вбудованої немає).
+# Вага полів: назва — A (найважливіша), бренд і категорія — B, опис — C. ts_rank це враховує.
+databaseChangeLog:
+  - changeSet:
+      id: 004-fts-column-index
+      author: gadgetshop
+      changes:
+        - addColumn:
+            tableName: gadgets
+            columns:
+              - column: {name: search_vector, type: TSVECTOR}
+        - sql:
+            sql: >
+              UPDATE gadgets SET search_vector =
+                setweight(to_tsvector('simple', coalesce(name, '')), 'A') ||
+                setweight(to_tsvector('simple', coalesce(brand, '')), 'B') ||
+                setweight(to_tsvector('simple', coalesce(category, '')), 'B') ||
+                setweight(to_tsvector('simple', coalesce(description, '')), 'C')
+        - sql:
+            sql: CREATE INDEX idx_gadgets_search_vector ON gadgets USING GIN (search_vector)
+      rollback:
+        - sql:
+            sql: DROP INDEX IF EXISTS idx_gadgets_search_vector
+        - dropColumn:
+            tableName: gadgets
+            columnName: search_vector
+  - changeSet:
+      id: 004-fts-trigger
+      author: gadgetshop
+      changes:
+        - sql:
+            splitStatements: false
+            sql: >
+              CREATE OR REPLACE FUNCTION gadgets_search_vector_update() RETURNS trigger
+              LANGUAGE plpgsql AS $$
+              BEGIN
+                NEW.search_vector :=
+                  setweight(to_tsvector('simple', coalesce(NEW.name, '')), 'A') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.brand, '')), 'B') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.category, '')), 'B') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.description, '')), 'C');
+                RETURN NEW;
+              END
+              $$;
+        - sql:
+            sql: >
+              CREATE TRIGGER trg_gadgets_search_vector
+              BEFORE INSERT OR UPDATE ON gadgets
+              FOR EACH ROW EXECUTE FUNCTION gadgets_search_vector_update()
+      rollback:
+        - sql:
+            sql: DROP TRIGGER IF EXISTS trg_gadgets_search_vector ON gadgets
+        - sql:
+            sql: DROP FUNCTION IF EXISTS gadgets_search_vector_update()

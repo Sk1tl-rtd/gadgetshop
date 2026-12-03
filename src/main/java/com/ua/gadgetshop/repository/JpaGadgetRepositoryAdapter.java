@@ -2,7 +2,10 @@ package com.ua.gadgetshop.repository;
 
 import com.ua.gadgetshop.domain.DiscountedGadget;
 import com.ua.gadgetshop.domain.Gadget;
+import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
@@ -65,6 +68,24 @@ public class JpaGadgetRepositoryAdapter implements GadgetRepository {
     @Override
     public Page<Gadget> findPage(String category, Pageable pageable) {
         return category == null ? jpa.findAll(pageable) : jpa.findByCategoryIgnoreCase(category, pageable);
+    }
+
+    @Override
+    public List<Gadget> search(String query) {
+        return jpa.searchFullText(query);
+    }
+
+    @Override
+    public Page<Gadget> filter(String brandPart, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
+        String pattern = (brandPart == null || brandPart.isBlank())
+                ? null
+                : "%" + brandPart.trim().toLowerCase(Locale.ROOT) + "%";
+        return jpa.filter(pattern, minPrice, maxPrice, pageable);
+    }
+
+    @Override
+    public List<Gadget> findAllWithSpecs(Collection<Long> ids) {
+        return jpa.findByIdInOrderByIdAsc(ids);
     }
 
     @Override

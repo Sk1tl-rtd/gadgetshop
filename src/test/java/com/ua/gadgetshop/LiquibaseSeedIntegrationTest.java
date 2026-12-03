@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/** Перевіряє, що на чистій базі Liquibase створює схему, view і функцію (без змін даних). */
+/** Перевіряє, що на чистій базі Liquibase створює схему, view, функцію, FTS-індекс і заповнює search_vector. */
 class LiquibaseSeedIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired
@@ -22,6 +22,11 @@ class LiquibaseSeedIntegrationTest extends AbstractIntegrationTest {
                 "SELECT COUNT(*) FROM pg_proc WHERE proname = 'count_gadgets_by_brand'",
                 Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject(
-                "SELECT COUNT(*) FROM databasechangelog", Integer.class)).isEqualTo(4);
+                "SELECT COUNT(*) FROM databasechangelog", Integer.class)).isEqualTo(6);
+        assertThat(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM pg_indexes WHERE indexname = 'idx_gadgets_search_vector'",
+                Integer.class)).isEqualTo(1);
+        assertThat(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM gadgets WHERE search_vector IS NULL", Integer.class)).isZero();
     }
 }

@@ -18,6 +18,8 @@ import java.util.List;
 /**
  * Доменна модель гаджета, відображена на таблицю gadgets (схему створює Liquibase).
  * Контракт (поля, гетери/сетери) не змінився з Модуля 1 — сервіс і контролер лишилися як були.
+ * Колонка search_vector (FTS) свідомо НЕ змаплена: її веде тригер у БД.
+ * specs — LAZY: перелік карток їх не читає; де вони потрібні, репозиторій бере їх через @EntityGraph.
  */
 @Entity
 @Table(name = "gadgets")
@@ -45,7 +47,7 @@ public class Gadget {
     @Column(length = 2000)
     private String description;
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "gadget_specs", joinColumns = @JoinColumn(name = "gadget_id"))
     @OrderColumn(name = "spec_order")
     @Column(name = "spec", nullable = false, length = 200)

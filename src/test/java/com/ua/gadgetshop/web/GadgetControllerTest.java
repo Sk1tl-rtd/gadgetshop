@@ -137,6 +137,34 @@ class GadgetControllerTest {
     }
 
     @Test
+    void search_returnsCards() throws Exception {
+        when(service.search("galaxy buds")).thenReturn(List.of(
+                new GadgetCardDto(12L, "Galaxy Buds2 Pro", "Samsung", "audio", new BigDecimal("7999.00"))));
+
+        mvc.perform(get("/api/gadgets/search").param("q", "galaxy buds"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].name").value("Galaxy Buds2 Pro"));
+    }
+
+    @Test
+    void search_blankQuery_returns400() throws Exception {
+        mvc.perform(get("/api/gadgets/search").param("q", " "))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+        mvc.perform(get("/api/gadgets/search"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Відсутній параметр 'q'"));
+        verifyNoInteractions(service);
+    }
+
+    @Test
+    void filter_negativePrice_returns400() throws Exception {
+        mvc.perform(get("/api/gadgets/filter").param("minPrice", "-1"))
+                .andExpect(status().isBadRequest());
+        verifyNoInteractions(service);
+    }
+
+    @Test
     void delete_existing_returns204() throws Exception {
         mvc.perform(delete("/api/gadgets/1")).andExpect(status().isNoContent());
     }
