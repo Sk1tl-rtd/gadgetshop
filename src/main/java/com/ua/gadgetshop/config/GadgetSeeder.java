@@ -6,10 +6,12 @@ import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-/** Початкове наповнення сховища після запуску контексту. */
+/** Стартові дані для профілю "inmemory". На PostgreSQL дані створює Liquibase (002-seed-gadgets). */
 @Component
+@Profile("inmemory")
 public class GadgetSeeder implements ApplicationRunner {
 
     private final GadgetRepository repository;

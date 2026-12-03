@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: gadgetshop
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gadgetshop
+    username: gadgetshop
+    password: gadgetshop
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    web:
+      pageable:
+        max-page-size: 100

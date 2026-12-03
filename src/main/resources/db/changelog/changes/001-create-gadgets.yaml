@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-gadgets
+      author: gadgetshop
+      changes:
+        - createTable:
+            tableName: gadgets
+            columns:
+              - column: {name: id, type: BIGINT, autoIncrement: true, constraints: {primaryKey: true, nullable: false}}
+              - column: {name: name, type: VARCHAR(200), constraints: {nullable: false}}
+              - column: {name: brand, type: VARCHAR(100), constraints: {nullable: false}}
+              - column: {name: category, type: VARCHAR(50), constraints: {nullable: false}}
+              - column: {name: price, type: "NUMERIC(10,2)", constraints: {nullable: false}}
+              - column: {name: release_year, type: INTEGER, constraints: {nullable: false}}
+              - column: {name: description, type: VARCHAR(2000)}
+        - createTable:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, type: BIGINT, constraints: {nullable: false, foreignKeyName: fk_gadget_specs_gadget, references: gadgets(id), deleteCascade: true}}
+              - column: {name: spec_order, type: INTEGER, constraints: {nullable: false}}
+              - column: {name: spec, type: VARCHAR(200), constraints: {nullable: false}}
+        - addPrimaryKey:
+            tableName: gadget_specs
+            columnNames: gadget_id, spec_order
+        - createIndex:
+            tableName: gadgets
+            indexName: idx_gadgets_category
+            columns:
+              - column: {name: category}

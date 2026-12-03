@@ -4,10 +4,15 @@ import com.ua.gadgetshop.domain.Gadget;
 import com.ua.gadgetshop.exception.GadgetNotFoundException;
 import com.ua.gadgetshop.repository.GadgetRepository;
 import com.ua.gadgetshop.service.mapper.GadgetMapper;
+import com.ua.gadgetshop.web.dto.BrandCountDto;
+import com.ua.gadgetshop.web.dto.DiscountedGadgetDto;
 import com.ua.gadgetshop.web.dto.GadgetCardDto;
 import com.ua.gadgetshop.web.dto.GadgetDetailDto;
 import com.ua.gadgetshop.web.dto.GadgetRequest;
+import com.ua.gadgetshop.web.dto.PageDto;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -51,6 +56,27 @@ public class GadgetServiceImpl implements GadgetService {
         if (!repository.deleteById(id)) {
             throw new GadgetNotFoundException(id);
         }
+    }
+
+    @Override
+    public PageDto<GadgetCardDto> findPage(String category, Pageable pageable) {
+        String filter = (category == null || category.isBlank()) ? null : category;
+        Page<Gadget> page = repository.findPage(filter, pageable);
+        return new PageDto<>(page.getContent().stream().map(mapper::toCard).toList(),
+                page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
+    }
+
+    @Override
+    public List<DiscountedGadgetDto> findDiscounted() {
+        return repository.findDiscounted().stream()
+                .map(d -> new DiscountedGadgetDto(d.id(), d.name(), d.brand(), d.category(),
+                        d.price(), d.discountedPrice()))
+                .toList();
+    }
+
+    @Override
+    public BrandCountDto countByBrand(String brand) {
+        return new BrandCountDto(brand, repository.countByBrand(brand));
     }
 
     private Gadget getOrThrow(Long id) {

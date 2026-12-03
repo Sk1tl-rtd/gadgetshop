@@ -1,18 +1,54 @@
 package com.ua.gadgetshop.domain;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OrderColumn;
+import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Доменна модель гаджета. */
+/**
+ * Доменна модель гаджета, відображена на таблицю gadgets (схему створює Liquibase).
+ * Контракт (поля, гетери/сетери) не змінився з Модуля 1 — сервіс і контролер лишилися як були.
+ */
+@Entity
+@Table(name = "gadgets")
 public class Gadget {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 200)
     private String name;
+
+    @Column(nullable = false, length = 100)
     private String brand;
+
+    @Column(nullable = false, length = 50)
     private String category;
+
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
+
+    @Column(name = "release_year", nullable = false)
     private int releaseYear;
+
+    @Column(length = 2000)
     private String description;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "gadget_specs", joinColumns = @JoinColumn(name = "gadget_id"))
+    @OrderColumn(name = "spec_order")
+    @Column(name = "spec", nullable = false, length = 200)
     private List<String> specs = new ArrayList<>();
 
     public Gadget() {
@@ -46,6 +82,9 @@ public class Gadget {
     public void setDescription(String description) { this.description = description; }
     public List<String> getSpecs() { return specs; }
     public void setSpecs(List<String> specs) {
-        this.specs = specs == null ? new ArrayList<>() : new ArrayList<>(specs);
+        this.specs.clear();
+        if (specs != null) {
+            this.specs.addAll(specs);
+        }
     }
 }

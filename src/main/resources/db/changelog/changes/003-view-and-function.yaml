@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-view-gadgets-discounted
+      author: gadgetshop
+      changes:
+        - createView:
+            viewName: gadgets_discounted
+            replaceIfExists: true
+            selectQuery: >
+              SELECT id, name, brand, category, price,
+                     ROUND(price * 0.85, 2) AS discounted_price
+              FROM gadgets
+              WHERE release_year <= EXTRACT(YEAR FROM CURRENT_DATE) - 2
+  - changeSet:
+      id: 003-function-count-by-brand
+      author: gadgetshop
+      changes:
+        - sql:
+            splitStatements: false
+            sql: >
+              CREATE OR REPLACE FUNCTION count_gadgets_by_brand(p_brand VARCHAR)
+              RETURNS INTEGER
+              LANGUAGE sql STABLE
+              AS $$ SELECT COUNT(*)::INTEGER FROM gadgets WHERE LOWER(brand) = LOWER(p_brand) $$;
+      rollback:
+        - sql:
+            sql: DROP FUNCTION IF EXISTS count_gadgets_by_brand(VARCHAR);

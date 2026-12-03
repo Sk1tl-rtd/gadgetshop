@@ -1,9 +1,13 @@
 package com.ua.gadgetshop.service;
 
+import com.ua.gadgetshop.web.dto.BrandCountDto;
+import com.ua.gadgetshop.web.dto.DiscountedGadgetDto;
 import com.ua.gadgetshop.web.dto.GadgetCardDto;
 import com.ua.gadgetshop.web.dto.GadgetDetailDto;
 import com.ua.gadgetshop.web.dto.GadgetRequest;
+import com.ua.gadgetshop.web.dto.PageDto;
 import java.util.List;
+import org.springframework.data.domain.Pageable;
 
 public interface GadgetService {
     List<GadgetCardDto> findAll(String category);
@@ -11,4 +15,7 @@ public interface GadgetService {
     GadgetDetailDto create(GadgetRequest request);
     GadgetDetailDto update(Long id, GadgetRequest request);
     void delete(Long id);
+    PageDto<GadgetCardDto> findPage(String category, Pageable pageable);
+    List<DiscountedGadgetDto> findDiscounted();
+    BrandCountDto countByBrand(String brand);
 }

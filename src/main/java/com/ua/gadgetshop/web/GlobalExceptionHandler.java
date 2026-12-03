@@ -3,6 +3,7 @@ package com.ua.gadgetshop.web;
 import com.ua.gadgetshop.exception.GadgetNotFoundException;
 import com.ua.gadgetshop.web.dto.ErrorResponse;
 import java.util.List;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -37,6 +38,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> unreadable(HttpMessageNotReadableException ex) {
         return build(HttpStatus.BAD_REQUEST, "Тіло запиту не вдалося прочитати", List.of());
+    }
+
+    /** Невідоме поле в ?sort=... */
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ResponseEntity<ErrorResponse> badSort(PropertyReferenceException ex) {
+        return build(HttpStatus.BAD_REQUEST, "Невідоме поле для сортування: " + ex.getPropertyName(), List.of());
     }
 
     private ResponseEntity<ErrorResponse> build(HttpStatus status, String message, List<String> details) {

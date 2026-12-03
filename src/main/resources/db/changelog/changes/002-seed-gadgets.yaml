@@ -1,0 +1,587 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-gadgets
+      author: gadgetshop
+      changes:
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: name, value: "iPhone 15"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "smartphone"}
+              - column: {name: price, valueNumeric: 39999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Смартфон з чипом A16 Bionic."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 1}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.1\" OLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 1}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "128 ГБ"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 1}
+              - column: {name: spec_order, valueNumeric: 2}
+              - column: {name: spec, value: "USB-C"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: name, value: "Galaxy S24"}
+              - column: {name: brand, value: "Samsung"}
+              - column: {name: category, value: "smartphone"}
+              - column: {name: price, valueNumeric: 34999.00}
+              - column: {name: release_year, valueNumeric: 2024}
+              - column: {name: description, value: "Флагманський смартфон із ШІ-функціями."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 2}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.2\" AMOLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 2}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "256 ГБ"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 2}
+              - column: {name: spec_order, valueNumeric: 2}
+              - column: {name: spec, value: "5G"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: name, value: "WH-1000XM5"}
+              - column: {name: brand, value: "Sony"}
+              - column: {name: category, value: "audio"}
+              - column: {name: price, valueNumeric: 12999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "Бездротові навушники з шумопоглинанням."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 3}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "Bluetooth 5.2"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 3}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "30 год роботи"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: name, value: "MacBook Air M2"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "laptop"}
+              - column: {name: price, valueNumeric: 47999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "Ультратонкий ноутбук на чипі M2."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 4}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "13.6\" Retina"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 4}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "8 ГБ RAM"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 4}
+              - column: {name: spec_order, valueNumeric: 2}
+              - column: {name: spec, value: "256 ГБ SSD"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: name, value: "Kindle Paperwhite"}
+              - column: {name: brand, value: "Amazon"}
+              - column: {name: category, value: "ereader"}
+              - column: {name: price, valueNumeric: 6999.00}
+              - column: {name: release_year, valueNumeric: 2021}
+              - column: {name: description, value: "Електронна книга з екраном E Ink."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 5}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.8\" E Ink"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 5}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "16 ГБ"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 5}
+              - column: {name: spec_order, valueNumeric: 2}
+              - column: {name: spec, value: "IPX8"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: name, value: "Pixel 8"}
+              - column: {name: brand, value: "Google"}
+              - column: {name: category, value: "smartphone"}
+              - column: {name: price, valueNumeric: 29999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Смартфон з чистим Android і Tensor G3."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 6}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.2\" OLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 6}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "128 ГБ"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: name, value: "Redmi Note 13"}
+              - column: {name: brand, value: "Xiaomi"}
+              - column: {name: category, value: "smartphone"}
+              - column: {name: price, valueNumeric: 9999.00}
+              - column: {name: release_year, valueNumeric: 2024}
+              - column: {name: description, value: "Доступний смартфон з AMOLED-екраном."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 7}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.67\" AMOLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 7}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "256 ГБ"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: name, value: "iPhone 13"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "smartphone"}
+              - column: {name: price, valueNumeric: 24999.00}
+              - column: {name: release_year, valueNumeric: 2021}
+              - column: {name: description, value: "Смартфон попереднього покоління."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 8}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.1\" OLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 8}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "128 ГБ"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: name, value: "Galaxy A54"}
+              - column: {name: brand, value: "Samsung"}
+              - column: {name: category, value: "smartphone"}
+              - column: {name: price, valueNumeric: 14999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Смартфон середнього класу."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 9}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6.4\" AMOLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 9}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "IP67"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: name, value: "AirPods Pro 2"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "audio"}
+              - column: {name: price, valueNumeric: 10999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "TWS-навушники з активним шумопоглинанням."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 10}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "ANC"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 10}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "USB-C"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: name, value: "JBL Flip 6"}
+              - column: {name: brand, value: "JBL"}
+              - column: {name: category, value: "audio"}
+              - column: {name: price, valueNumeric: 4999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "Портативна колонка з захистом від води."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 11}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "IP67"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 11}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "12 год"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: name, value: "Galaxy Buds2 Pro"}
+              - column: {name: brand, value: "Samsung"}
+              - column: {name: category, value: "audio"}
+              - column: {name: price, valueNumeric: 7999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "Компактні навушники з 24-бітним звуком."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 12}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "ANC"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 12}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "IPX7"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: name, value: "Sonos Era 100"}
+              - column: {name: brand, value: "Sonos"}
+              - column: {name: category, value: "audio"}
+              - column: {name: price, valueNumeric: 11999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Розумна колонка для дому."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 13}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "Wi-Fi"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 13}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "Bluetooth"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: name, value: "ThinkPad X1 Carbon"}
+              - column: {name: brand, value: "Lenovo"}
+              - column: {name: category, value: "laptop"}
+              - column: {name: price, valueNumeric: 69999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Бізнес-ноутбук з легким корпусом."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 14}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "14\" IPS"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 14}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "16 ГБ RAM"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 14}
+              - column: {name: spec_order, valueNumeric: 2}
+              - column: {name: spec, value: "512 ГБ SSD"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: name, value: "Dell XPS 13"}
+              - column: {name: brand, value: "Dell"}
+              - column: {name: category, value: "laptop"}
+              - column: {name: price, valueNumeric: 54999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Компактний ноутбук з InfinityEdge."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 15}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "13.4\" FHD+"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 15}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "16 ГБ RAM"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: name, value: "ASUS ROG Zephyrus G14"}
+              - column: {name: brand, value: "ASUS"}
+              - column: {name: category, value: "laptop"}
+              - column: {name: price, valueNumeric: 79999.00}
+              - column: {name: release_year, valueNumeric: 2024}
+              - column: {name: description, value: "Ігровий ноутбук 14 дюймів."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 16}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "RTX 4060"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 16}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "32 ГБ RAM"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: name, value: "MacBook Pro 14 M3"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "laptop"}
+              - column: {name: price, valueNumeric: 89999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Професійний ноутбук на чипі M3."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 17}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "14.2\" XDR"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 17}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "18 ГБ RAM"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: name, value: "Kindle Scribe"}
+              - column: {name: brand, value: "Amazon"}
+              - column: {name: category, value: "ereader"}
+              - column: {name: price, valueNumeric: 16999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "Рідер з підтримкою стилуса."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 18}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "10.2\" E Ink"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 18}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "стилус"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: name, value: "PocketBook Verse Pro"}
+              - column: {name: brand, value: "PocketBook"}
+              - column: {name: category, value: "ereader"}
+              - column: {name: price, valueNumeric: 6499.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Водозахищена електронна книга."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 19}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6\" E Ink"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 19}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "IPX8"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: name, value: "Kobo Clara 2E"}
+              - column: {name: brand, value: "Kobo"}
+              - column: {name: category, value: "ereader"}
+              - column: {name: price, valueNumeric: 5999.00}
+              - column: {name: release_year, valueNumeric: 2022}
+              - column: {name: description, value: "Рідер з корпусом з переробленого пластику."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 20}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "6\" E Ink"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 20}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "16 ГБ"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: name, value: "iPad Air M2"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "tablet"}
+              - column: {name: price, valueNumeric: 32999.00}
+              - column: {name: release_year, valueNumeric: 2024}
+              - column: {name: description, value: "Планшет на чипі M2."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 21}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "11\" Liquid Retina"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 21}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "128 ГБ"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: name, value: "Galaxy Tab S9"}
+              - column: {name: brand, value: "Samsung"}
+              - column: {name: category, value: "tablet"}
+              - column: {name: price, valueNumeric: 36999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Планшет з AMOLED-екраном і S Pen."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 22}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "11\" AMOLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 22}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "S Pen"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: name, value: "Xiaomi Pad 6"}
+              - column: {name: brand, value: "Xiaomi"}
+              - column: {name: category, value: "tablet"}
+              - column: {name: price, valueNumeric: 13999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Планшет зі 144 Гц екраном."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 23}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "11\" 144 Гц"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 23}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "8 ГБ RAM"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 24}
+              - column: {name: name, value: "Apple Watch Series 9"}
+              - column: {name: brand, value: "Apple"}
+              - column: {name: category, value: "wearable"}
+              - column: {name: price, valueNumeric: 18999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Розумний годинник з чипом S9."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 24}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "45 мм"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 24}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "GPS"}
+        - insert:
+            tableName: gadgets
+            columns:
+              - column: {name: id, valueNumeric: 25}
+              - column: {name: name, value: "Garmin Forerunner 265"}
+              - column: {name: brand, value: "Garmin"}
+              - column: {name: category, value: "wearable"}
+              - column: {name: price, valueNumeric: 17999.00}
+              - column: {name: release_year, valueNumeric: 2023}
+              - column: {name: description, value: "Спортивний годинник для бігу."}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 25}
+              - column: {name: spec_order, valueNumeric: 0}
+              - column: {name: spec, value: "AMOLED"}
+        - insert:
+            tableName: gadget_specs
+            columns:
+              - column: {name: gadget_id, valueNumeric: 25}
+              - column: {name: spec_order, valueNumeric: 1}
+              - column: {name: spec, value: "GPS"}
+        - sql:
+            sql: ALTER TABLE gadgets ALTER COLUMN id RESTART WITH 26
