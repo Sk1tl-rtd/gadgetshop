@@ -3,6 +3,7 @@ package com.ua.gadgetshop.service;
 import com.ua.gadgetshop.domain.Gadget;
 import com.ua.gadgetshop.exception.GadgetNotFoundException;
 import com.ua.gadgetshop.repository.GadgetRepository;
+import com.ua.gadgetshop.review.repository.ReviewRepository;
 import com.ua.gadgetshop.service.mapper.GadgetMapper;
 import com.ua.gadgetshop.web.dto.BrandCountDto;
 import com.ua.gadgetshop.web.dto.DiscountedGadgetDto;
@@ -20,10 +21,12 @@ public class GadgetServiceImpl implements GadgetService {
 
     private final GadgetRepository repository;
     private final GadgetMapper mapper;
+    private final ReviewRepository reviews;
 
-    public GadgetServiceImpl(GadgetRepository repository, GadgetMapper mapper) {
+    public GadgetServiceImpl(GadgetRepository repository, GadgetMapper mapper, ReviewRepository reviews) {
         this.repository = repository;
         this.mapper = mapper;
+        this.reviews = reviews;
     }
 
     @Override
@@ -56,6 +59,8 @@ public class GadgetServiceImpl implements GadgetService {
         if (!repository.deleteById(id)) {
             throw new GadgetNotFoundException(id);
         }
+        // Зовнішнього ключа між PostgreSQL і MongoDB немає — «каскад» робить застосунок.
+        reviews.deleteByGadgetId(id);
     }
 
     @Override

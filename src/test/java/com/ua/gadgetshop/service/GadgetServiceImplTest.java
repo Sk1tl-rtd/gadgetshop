@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import com.ua.gadgetshop.domain.Gadget;
 import com.ua.gadgetshop.exception.GadgetNotFoundException;
 import com.ua.gadgetshop.repository.GadgetRepository;
+import com.ua.gadgetshop.review.repository.ReviewRepository;
 import com.ua.gadgetshop.service.mapper.GadgetMapper;
 import com.ua.gadgetshop.web.dto.GadgetDetailDto;
 import com.ua.gadgetshop.web.dto.GadgetRequest;
@@ -24,12 +25,14 @@ import org.junit.jupiter.api.Test;
 class GadgetServiceImplTest {
 
     private GadgetRepository repository;
+    private ReviewRepository reviews;
     private GadgetServiceImpl service;
 
     @BeforeEach
     void setUp() {
         repository = mock(GadgetRepository.class);
-        service = new GadgetServiceImpl(repository, new GadgetMapper());
+        reviews = mock(ReviewRepository.class);
+        service = new GadgetServiceImpl(repository, new GadgetMapper(), reviews);
     }
 
     private static Gadget gadget(Long id) {
@@ -103,6 +106,16 @@ class GadgetServiceImplTest {
         when(repository.deleteById(7L)).thenReturn(false);
 
         assertThatThrownBy(() -> service.delete(7L)).isInstanceOf(GadgetNotFoundException.class);
+        verify(reviews, never()).deleteByGadgetId(any());
+    }
+
+    @Test
+    void delete_existing_alsoDeletesReviewsInMongo() {
+        when(repository.deleteById(3L)).thenReturn(true);
+
+        service.delete(3L);
+
+        verify(reviews).deleteByGadgetId(3L);
     }
 
     @Test

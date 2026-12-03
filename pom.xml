@@ -9,9 +9,9 @@
         <relativePath/>
     </parent>
     <groupId>com.ua</groupId>
-    <artifactId>gadgetstore</artifactId>
+    <artifactId>gadgetshop</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>gadgetstore</name>
+    <name>gadgetshop</name>
     <description>Магазин електроніки: REST API читання (заняття 1.1)</description>
     <properties>
         <java.version>17</java.version>
@@ -30,6 +30,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
         <dependency>
             <groupId>org.liquibase</groupId>
@@ -59,6 +63,11 @@
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>mongodb</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

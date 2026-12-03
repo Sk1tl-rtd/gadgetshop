@@ -12,6 +12,9 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
   data:
+    mongodb:
+      uri: mongodb://localhost:27017/gadgetshop
+      auto-index-creation: true
     web:
       pageable:
         max-page-size: 100

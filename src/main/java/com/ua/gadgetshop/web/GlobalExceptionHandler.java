@@ -1,6 +1,7 @@
 package com.ua.gadgetshop.web;
 
 import com.ua.gadgetshop.exception.GadgetNotFoundException;
+import com.ua.gadgetshop.review.ReviewNotFoundException;
 import com.ua.gadgetshop.web.dto.ErrorResponse;
 import java.util.List;
 import org.springframework.data.mapping.PropertyReferenceException;
@@ -8,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -16,7 +19,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(GadgetNotFoundException.class)
+    @ExceptionHandler({GadgetNotFoundException.class, ReviewNotFoundException.class})
     public ResponseEntity<ErrorResponse> notFound(RuntimeException ex) {
         return build(HttpStatus.NOT_FOUND, ex.getMessage(), List.of());
     }
@@ -38,6 +41,18 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> unreadable(HttpMessageNotReadableException ex) {
         return build(HttpStatus.BAD_REQUEST, "Тіло запиту не вдалося прочитати", List.of());
+    }
+
+    /** Порушення обмежень на параметрах методу (напр. ?minRating=9). */
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<ErrorResponse> paramInvalid(HandlerMethodValidationException ex) {
+        List<String> details = ex.getAllErrors().stream().map(e -> String.valueOf(e.getDefaultMessage())).toList();
+        return build(HttpStatus.BAD_REQUEST, "Некоректні параметри запиту", details);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ErrorResponse> missingParam(MissingServletRequestParameterException ex) {
+        return build(HttpStatus.BAD_REQUEST, "Відсутній параметр '" + ex.getParameterName() + "'", List.of());
     }
 
     /** Невідоме поле в ?sort=... */
