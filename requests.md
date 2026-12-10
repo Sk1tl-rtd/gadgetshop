@@ -1,7 +1,7 @@
 # Приклади запитів
 
 ```bash
-docker compose up -d && ./mvnw spring-boot:run
+docker compose -f docker-compose.dev.yml up -d && ./mvnw spring-boot:run
 ```
 
 ## Гаджети — CRUD (1.3)

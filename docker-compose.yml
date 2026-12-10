@@ -1,24 +1,78 @@
+# ПЗ 2: стек для розгортання — server + PostgreSQL + MongoDB в одній мережі.
+# Усі значення беруться з .env (див. .env.example). Бази даних НЕ публікуються на хост:
+# до них дістається лише server через внутрішню мережу backend-net.
+name: ${STUDENT:?Задайте STUDENT (прізвище) у .env}-gadgetshop
+
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: gadgetshop-postgres
-    environment:
-      POSTGRES_DB: gadgetshop
-      POSTGRES_USER: gadgetshop
-      POSTGRES_PASSWORD: gadgetshop
+  server:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: ${STUDENT}-server
+    container_name: ${STUDENT}-server
+    restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "${API_BIND:-0.0.0.0}:${API_PORT}:${API_PORT}"
+    environment:
+      SERVER_PORT: ${API_PORT}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      MONGO_HOST: ${MONGO_HOST}
+      MONGO_PORT: ${MONGO_PORT}
+      MONGO_DB: ${MONGO_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    networks:
+      - backend-net
+
+  db:
+    image: postgres:16-alpine
+    container_name: ${STUDENT}-db
+    restart: unless-stopped
+    # Змінюємо порт ВСЕРЕДИНІ контейнера на ${DB_PORT}, щоб він збігався з PORTS.md.
+    command: ["-p", "${DB_PORT}"]
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME} -p ${DB_PORT}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend-net
+    # Немає "ports:" — базу не публікуємо на хост.
 
   mongo:
     image: mongo:7
-    container_name: gadgetshop-mongo
-    ports:
-      - "27017:27017"
+    container_name: ${STUDENT}-mongo
+    restart: unless-stopped
+    command: ["--port", "${MONGO_PORT}"]
     volumes:
-      - mongodata:/data/db
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "${MONGO_PORT}", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend-net
+    # Немає "ports:" — базу не публікуємо на хост.
+
+networks:
+  backend-net:
+    driver: bridge
 
 volumes:
-  pgdata:
-  mongodata:
+  db-data:
+  mongo-data:

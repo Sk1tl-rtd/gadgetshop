@@ -2,9 +2,9 @@ spring:
   application:
     name: gadgetshop
   datasource:
-    url: jdbc:postgresql://localhost:5432/gadgetshop
-    username: gadgetshop
-    password: gadgetshop
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:gadgetshop}
+    username: ${DB_USERNAME:gadgetshop}
+    password: ${DB_PASSWORD:gadgetshop}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -13,7 +13,7 @@ spring:
     change-log: classpath:db/changelog/db.changelog-master.yaml
   data:
     mongodb:
-      uri: mongodb://localhost:27017/gadgetshop
+      uri: mongodb://${MONGO_HOST:localhost}:${MONGO_PORT:27017}/${MONGO_DB:gadgetshop}
       auto-index-creation: true
     web:
       pageable:

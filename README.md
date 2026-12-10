@@ -11,6 +11,7 @@
 | 2.3 | PostgreSQL + JPA, схема й 25 стартових записів через Liquibase, `ddl-auto: validate`, пагінація й сортування, VIEW і збережена функція, тести з Testcontainers |
 | 2.5 | повнотекстовий пошук (`tsvector` + GIN + тригер, `ts_rank`), фільтр через `@Query` з опційними параметрами, тести `@DataJpaTest` на реальному Postgres, N+1 → `@EntityGraph` |
 | 2.6 | MongoDB: документ `Review` з вкладеними відповідями, `MongoRepository`, похідні методи, під-ресурс `/api/gadgets/{id}/reviews`, polyglot persistence, тести з Testcontainers |
+| Розгортання (ПЗ 2, 4, 5) | `Dockerfile`, `docker-compose.yml` (сервер + PostgreSQL + MongoDB, томи, healthcheck), порти за формулою в `PORTS.md`, Nginx як зворотний проксі, повторне розгортання на ВМ — див. [DEPLOY.md](DEPLOY.md) |
 
 ## Технології
 
@@ -20,13 +21,15 @@ Liquibase, Spring Data JPA / MongoDB, JUnit 5, Mockito, Testcontainers.
 ## Запуск
 
 ```bash
-docker compose up -d          # PostgreSQL (5432) + MongoDB (27017)
+docker compose -f docker-compose.dev.yml up -d   # PostgreSQL (5432) + MongoDB (27017)
 ./mvnw spring-boot:run        # застосунок на http://localhost:8080
 ```
 
+Весь стек у Docker (застосунок + бази, без відкритих портів баз) — `docker compose up -d --build` за `.env`, див. [DEPLOY.md](DEPLOY.md).
+
 Liquibase на чистій базі сам створює таблиці, VIEW, функцію і 25 гаджетів.
 Профіль Модуля 1 (сховище в пам'яті, без PostgreSQL): `./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory`
-(MongoDB для відгуків потрібна й тут: `docker compose up -d mongo`).
+(MongoDB для відгуків потрібна й тут: `docker compose -f docker-compose.dev.yml up -d mongo`).
 
 ## Тести
 
