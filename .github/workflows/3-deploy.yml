@@ -1,0 +1,79 @@
+name: "3. Розгортання: Nginx і redeploy (ПЗ 4-5)"
+
+# Розгортає весь стек у тимчасовому середовищі GitHub (Ubuntu), а не на навчальній ВМ:
+# секретів і SSH-ключів у репозиторії немає.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Compose за Nginx, перевірки та повторне розгортання
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v7
+
+      - name: Створити .env (API лише на 127.0.0.1, як на ВМ)
+        run: |
+          cp .env.example .env
+          sed -i "s/^STUDENT=.*/STUDENT=ci/; s/^API_BIND=.*/API_BIND=127.0.0.1/; s/^DB_PASSWORD=.*/DB_PASSWORD=$(openssl rand -hex 16)/" .env
+
+      - name: Розгорнути стек
+        run: |
+          docker compose up -d --build --wait
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:5000/api/version && break; sleep 2; done
+
+      - name: Налаштувати Nginx з nginx/gadgetshop.conf
+        run: |
+          command -v nginx || (sudo apt-get update -qq && sudo apt-get install -y -qq nginx)
+          sudo rm -f /etc/nginx/sites-enabled/default
+          sudo cp nginx/gadgetshop.conf /etc/nginx/sites-available/gadgetshop
+          sudo ln -sf /etc/nginx/sites-available/gadgetshop /etc/nginx/sites-enabled/gadgetshop
+          sudo nginx -t
+          sudo systemctl restart nginx
+
+      - name: Запити проходять через Nginx
+        run: |
+          curl -fsS http://localhost:8080/api/gadgets/1
+          echo
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/gadgets/999)" = "404"
+
+      - name: Чотири заголовки безпеки (на 200 і на 404)
+        run: |
+          for path in /api/gadgets/1 /api/gadgets/999; do
+            headers=$(curl -sI http://localhost:8080$path)
+            for name in X-Content-Type-Options X-Frame-Options Referrer-Policy Permissions-Policy; do
+              grep -qi "^$name:" <<< "$headers" || { echo "$path: немає заголовка $name"; exit 1; }
+              echo "$path: $name є"
+            done
+          done
+
+      - name: Сирий порт API не доступний по IP машини
+        run: |
+          ip=$(hostname -I | awk '{print $1}')
+          if curl -s --max-time 5 http://$ip:5000/api/version; then echo "порт 5000 відкритий"; exit 1; fi
+          echo "порт 5000 закритий, доступ лише через Nginx"
+
+      - name: Повторне розгортання (scripts/redeploy.sh) не чіпає бази
+        run: |
+          db_before=$(docker inspect -f '{{.State.StartedAt}}' ci-db)
+          ./scripts/redeploy.sh
+          for i in $(seq 1 60); do curl -fs http://localhost:8080/api/version && break; sleep 2; done
+          echo
+          curl -fsS http://localhost:8080/api/version
+          test "$db_before" = "$(docker inspect -f '{{.State.StartedAt}}' ci-db)"
+
+      - name: Логи (якщо щось впало)
+        if: failure()
+        run: |
+          docker compose logs --tail=100
+          sudo tail -20 /var/log/nginx/error.log || true
+
+      - name: Прибрати
+        if: always()
+        run: docker compose down -v

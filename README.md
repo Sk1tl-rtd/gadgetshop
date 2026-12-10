@@ -1,5 +1,9 @@
 # Gadgetshop — магазин електроніки на Spring Boot
 
+[![Тести](https://github.com/Sk1tl-rtd/gadgetshop/actions/workflows/1-tests.yml/badge.svg)](https://github.com/Sk1tl-rtd/gadgetshop/actions/workflows/1-tests.yml)
+[![Docker Compose](https://github.com/Sk1tl-rtd/gadgetshop/actions/workflows/2-docker.yml/badge.svg)](https://github.com/Sk1tl-rtd/gadgetshop/actions/workflows/2-docker.yml)
+[![Розгортання](https://github.com/Sk1tl-rtd/gadgetshop/actions/workflows/3-deploy.yml/badge.svg)](https://github.com/Sk1tl-rtd/gadgetshop/actions/workflows/3-deploy.yml)
+
 Власний проєкт за практичними заняттями дисципліни «Розробка застосунків на Spring Boot».
 Предметна область — **гаджети** (`Gadget`), а **відгуки** до них (`Review`) зберігаються в MongoDB.
 
@@ -30,6 +34,18 @@ docker compose -f docker-compose.dev.yml up -d   # PostgreSQL (5432) + MongoDB (
 Liquibase на чистій базі сам створює таблиці, VIEW, функцію і 25 гаджетів.
 Профіль Модуля 1 (сховище в пам'яті, без PostgreSQL): `./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory`
 (MongoDB для відгуків потрібна й тут: `docker compose -f docker-compose.dev.yml up -d mongo`).
+
+## Пайплайни GitHub Actions
+
+Запускаються на кожен push у `main` і вручну (вкладка **Actions** → пайплайн → **Run workflow**).
+
+| Пайплайн | Що перевіряє |
+|---|---|
+| 1. Тести | `./mvnw test` на JDK 17, PostgreSQL і MongoDB через Testcontainers |
+| 2. Docker Compose (ПЗ 2) | збірка образу, стек піднімається, бази не опубліковані, дані переживають `down`/`up` |
+| 3. Розгортання (ПЗ 4–5) | Nginx перед застосунком, заголовки безпеки, закритий сирий порт, `scripts/redeploy.sh` |
+
+Пайплайн 3 розгортає стек у тимчасовому середовищі GitHub, а не на навчальній ВМ.
 
 ## Тести
 
