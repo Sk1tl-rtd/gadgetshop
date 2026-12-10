@@ -1,6 +1,8 @@
-name: "3. Розгортання: Nginx і redeploy (ПЗ 4-5)"
+name: "Pipeline"
 
-# Розгортає весь стек у тимчасовому середовищі GitHub (Ubuntu), а не на навчальній ВМ:
+# Три етапи йдуть по черзі: тести -> Docker Compose (ПЗ 2) -> розгортання з Nginx (ПЗ 4-5).
+# Наступний етап стартує, лише якщо попередній пройшов (needs).
+# Етап розгортання працює в тимчасовому середовищі GitHub, а не на навчальній ВМ:
 # секретів і SSH-ключів у репозиторії немає.
 on:
   push:
@@ -11,8 +13,73 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    name: "1. Тести"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v7
+
+      - name: Встановити JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Запустити тести (PostgreSQL і MongoDB через Testcontainers)
+        run: ./mvnw -B -ntp test
+
+  build:
+    name: "2. Docker Compose"
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v7
+
+      - name: Створити .env (пароль бази генерується на льоту)
+        run: |
+          cp .env.example .env
+          sed -i "s/^STUDENT=.*/STUDENT=ci/; s/^DB_PASSWORD=.*/DB_PASSWORD=$(openssl rand -hex 16)/" .env
+
+      - name: Зібрати образ і підняти стек
+        run: docker compose up -d --build --wait
+
+      - name: API відповідає
+        run: |
+          for i in $(seq 1 60); do curl -fs http://localhost:5000/api/version && break; sleep 2; done
+          echo
+          curl -fsS "http://localhost:5000/api/gadgets/page?size=2"
+
+      - name: Бази не опубліковані на хост
+        run: |
+          test -z "$(docker port ci-db)"
+          test -z "$(docker port ci-mongo)"
+
+      - name: Застосунок працює не від root
+        run: test "$(docker exec ci-server id -u)" != "0"
+
+      - name: Дані переживають down / up
+        run: |
+          id=$(curl -fsS -X POST http://localhost:5000/api/gadgets -H 'Content-Type: application/json' \
+            -d '{"name":"CI test","brand":"CI","category":"audio","price":10,"releaseYear":2024,"description":"persist","specs":["a"]}' | jq .id)
+          docker compose down
+          docker compose up -d --wait
+          for i in $(seq 1 60); do curl -fs http://localhost:5000/api/version && break; sleep 2; done
+          curl -fsS http://localhost:5000/api/gadgets/$id
+
+      - name: Логи (якщо щось впало)
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Прибрати
+        if: always()
+        run: docker compose down -v
+
   deploy:
-    name: Compose за Nginx, перевірки та повторне розгортання
+    name: "3. Розгортання"
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Отримати код
